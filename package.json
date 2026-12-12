@@ -1,0 +1,40 @@
+{
+  "name": "document-intelligence",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "npm run build -w @di/shared && npm run build -w @di/api && npm run build -w @di/web",
+    "typecheck": "npm run build -w @di/shared && npm run typecheck -w @di/api && npm run typecheck -w @di/web",
+    "lint": "eslint .",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "npm run test:unit -w @di/api",
+    "pretest:integration": "npm run fixtures",
+    "test:integration": "npm run test:integration -w @di/api",
+    "pretest:e2e": "npm run fixtures",
+    "test:e2e": "playwright test",
+    "fixtures": "npm run fixtures -w @di/api",
+    "preeval": "npm run fixtures",
+    "eval": "npm run eval -w @di/api",
+    "dev:api": "npm run dev -w @di/api",
+    "dev:worker": "npm run dev:worker -w @di/api",
+    "dev:web": "npm run dev -w @di/web",
+    "e2e:up": "docker compose -p di-e2e --env-file .env.e2e up --build -d --wait",
+    "e2e:down": "docker compose -p di-e2e --env-file .env.e2e down -v"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9",
+    "@playwright/test": "^1.66.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "typescript-eslint": "^8.75.0"
+  }
+}

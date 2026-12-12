@@ -1,0 +1,60 @@
+# Dependencies and build output
+node_modules/
+dist/
+.next/
+out/
+*.tsbuildinfo
+coverage/
+
+# Secrets and local env (only example templates are committed)
+.env
+.env.*
+!.env.example
+!.env.e2e.example
+
+# Private uploaded files and runtime storage
+uploads/
+storage/
+data/
+
+# Reference archives (contain third-party secrets) and scratch
+*.zip
+
+# Test output
+playwright-report/
+test-results/
+blob-report/
+eval/results-*.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+# Local, per-developer Claude settings
+.claude/
+.idea/
+*.log
+
+# Local notes, demos, generated fixtures and evaluation artifacts
+/docs/DEMO.md
+/eval/
+/fixtures/
+*.pdf
+*.mov
+*.mp4
+*.webm
+*.srt
+__pycache__/
+*.py[cod]
+.venv/
+
+# Credentials and private configuration
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.credentials.json
+credentials.json
+service-account*.json
